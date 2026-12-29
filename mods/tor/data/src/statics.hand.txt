@@ -1,0 +1,114 @@
+BY HAND
+CustomOptionHolder::blockedRolePairings: Dict_u8_Array_u8 = new Dictionary<byte, byte[]>()
+TheOtherRolesPlugin::Version: Managed = Version.Parse(VersionString)
+DebugManager::random: Managed = new System.Random((int)DateTime.Now.Ticks)
+HudManagerUpdate::MinX: f32 = 2.9F, MinY = 2.9F
+HudManagerUpdate::OriginalY: f32 = 2.9F, MinY = 2.9F
+HudManagerUpdate::settingsTMPs: Array_TextMeshPro = new TMPro.TextMeshPro[4]
+RoleInfo::jester: RoleInfo = new RoleInfo("Jester", Jester.color, "Get voted out", "Get voted out", RoleId.Jester, true)
+RoleInfo::mayor: RoleInfo = new RoleInfo("Mayor", Mayor.color, "Your vote counts twice", "Your vote counts twice", RoleId.Mayor)
+RoleInfo::portalmaker: RoleInfo = new RoleInfo("Portalmaker", Portalmaker.color, "You can create portals", "You can create portals", RoleId.Portalmaker)
+RoleInfo::engineer: RoleInfo = new RoleInfo("Engineer", Engineer.color, "Maintain important systems on the ship", "Repair the ship", RoleId.Engineer)
+RoleInfo::sheriff: RoleInfo = new RoleInfo("Sheriff", Sheriff.color, "Shoot the <color=#FF1919FF>Impostors</color>", "Shoot the Impostors", RoleId.Sheriff)
+RoleInfo::deputy: RoleInfo = new RoleInfo("Deputy", Sheriff.color, "Handcuff the <color=#FF1919FF>Impostors</color>", "Handcuff the Impostors", RoleId.Deputy)
+RoleInfo::lighter: RoleInfo = new RoleInfo("Lighter", Lighter.color, "Your light never goes out", "Your light never goes out", RoleId.Lighter)
+RoleInfo::godfather: RoleInfo = new RoleInfo("Godfather", Godfather.color, "Kill all Crewmates", "Kill all Crewmates", RoleId.Godfather)
+RoleInfo::mafioso: RoleInfo = new RoleInfo("Mafioso", Mafioso.color, "Work with the <color=#FF1919FF>Mafia</color> to kill the Crewmates", "Kill all Crewmates", RoleId.Mafioso)
+RoleInfo::janitor: RoleInfo = new RoleInfo("Janitor", Janitor.color, "Work with the <color=#FF1919FF>Mafia</color> by hiding dead bodies", "Hide dead bodies", RoleId.Janitor)
+RoleInfo::morphling: RoleInfo = new RoleInfo("Morphling", Morphling.color, "Change your look to not get caught", "Change your look", RoleId.Morphling)
+RoleInfo::camouflager: RoleInfo = new RoleInfo("Camouflager", Camouflager.color, "Camouflage and kill the Crewmates", "Hide among others", RoleId.Camouflager)
+RoleInfo::vampire: RoleInfo = new RoleInfo("Vampire", Vampire.color, "Kill the Crewmates with your bites", "Bite your enemies", RoleId.Vampire)
+RoleInfo::eraser: RoleInfo = new RoleInfo("Eraser", Eraser.color, "Kill the Crewmates and erase their roles", "Erase the roles of your enemies", RoleId.Eraser)
+RoleInfo::trickster: RoleInfo = new RoleInfo("Trickster", Trickster.color, "Use your jack-in-the-boxes to surprise others", "Surprise your enemies", RoleId.Trickster)
+RoleInfo::cleaner: RoleInfo = new RoleInfo("Cleaner", Cleaner.color, "Kill everyone and leave no traces", "Clean up dead bodies", RoleId.Cleaner)
+RoleInfo::warlock: RoleInfo = new RoleInfo("Warlock", Warlock.color, "Curse other players and kill everyone", "Curse and kill everyone", RoleId.Warlock)
+RoleInfo::bountyHunter: RoleInfo = new RoleInfo("Bounty Hunter", BountyHunter.color, "Hunt your bounty down", "Hunt your bounty down", RoleId.BountyHunter)
+RoleInfo::detective: RoleInfo = new RoleInfo("Detective", Detective.color, "Find the <color=#FF1919FF>Impostors</color> by examining footprints", "Examine footprints", RoleId.Detective)
+RoleInfo::timeMaster: RoleInfo = new RoleInfo("Time Master", TimeMaster.color, "Save yourself with your time shield", "Use your time shield", RoleId.TimeMaster)
+RoleInfo::medic: RoleInfo = new RoleInfo("Medic", Medic.color, "Protect someone with your shield", "Protect other players", RoleId.Medic)
+RoleInfo::swapper: RoleInfo = new RoleInfo("Swapper", Swapper.color, "Swap votes to exile the <color=#FF1919FF>Impostors</color>", "Swap votes", RoleId.Swapper)
+RoleInfo::seer: RoleInfo = new RoleInfo("Seer", Seer.color, "You will see players die", "You will see players die", RoleId.Seer)
+RoleInfo::hacker: RoleInfo = new RoleInfo("Hacker", Hacker.color, "Hack systems to find the <color=#FF1919FF>Impostors</color>", "Hack to find the Impostors", RoleId.Hacker)
+RoleInfo::tracker: RoleInfo = new RoleInfo("Tracker", Tracker.color, "Track the <color=#FF1919FF>Impostors</color> down", "Track the Impostors down", RoleId.Tracker)
+RoleInfo::snitch: RoleInfo = new RoleInfo("Snitch", Snitch.color, "Finish your tasks to find the <color=#FF1919FF>Impostors</color>", "Finish your tasks", RoleId.Snitch)
+RoleInfo::jackal: RoleInfo = new RoleInfo("Jackal", Jackal.color, "Kill all Crewmates and <color=#FF1919FF>Impostors</color> to win", "Kill everyone", RoleId.Jackal, true)
+RoleInfo::sidekick: RoleInfo = new RoleInfo("Sidekick", Sidekick.color, "Help your Jackal to kill everyone", "Help your Jackal to kill everyone", RoleId.Sidekick, true)
+RoleInfo::spy: RoleInfo = new RoleInfo("Spy", Spy.color, "Confuse the <color=#FF1919FF>Impostors</color>", "Confuse the Impostors", RoleId.Spy)
+RoleInfo::securityGuard: RoleInfo = new RoleInfo("Security Guard", SecurityGuard.color, "Seal vents and place cameras", "Seal vents and place cameras", RoleId.SecurityGuard)
+RoleInfo::arsonist: RoleInfo = new RoleInfo("Arsonist", Arsonist.color, "Let them burn", "Let them burn", RoleId.Arsonist, true)
+RoleInfo::goodGuesser: RoleInfo = new RoleInfo("Nice Guesser", Guesser.color, "Guess and shoot", "Guess and shoot", RoleId.NiceGuesser)
+RoleInfo::badGuesser: RoleInfo = new RoleInfo("Evil Guesser", Palette.ImpostorRed, "Guess and shoot", "Guess and shoot", RoleId.EvilGuesser)
+RoleInfo::vulture: RoleInfo = new RoleInfo("Vulture", Vulture.color, "Eat corpses to win", "Eat dead bodies", RoleId.Vulture, true)
+RoleInfo::medium: RoleInfo = new RoleInfo("Medium", Medium.color, "Question the souls of the dead to gain information", "Question the souls", RoleId.Medium)
+RoleInfo::trapper: RoleInfo = new RoleInfo("Trapper", Trapper.color, "Place traps to find the Impostors", "Place traps", RoleId.Trapper)
+RoleInfo::lawyer: RoleInfo = new RoleInfo("Lawyer", Lawyer.color, "Defend your client", "Defend your client", RoleId.Lawyer, true)
+RoleInfo::prosecutor: RoleInfo = new RoleInfo("Prosecutor", Lawyer.color, "Vote out your target", "Vote out your target", RoleId.Prosecutor, true)
+RoleInfo::pursuer: RoleInfo = new RoleInfo("Pursuer", Pursuer.color, "Blank the Impostors", "Blank the Impostors", RoleId.Pursuer)
+RoleInfo::impostor: RoleInfo = new RoleInfo("Impostor", Palette.ImpostorRed, Helpers.cs(Palette.ImpostorRed, "Sabotage and kill everyone"), "Sabotage and kill everyone", RoleId.Impostor)
+RoleInfo::crewmate: RoleInfo = new RoleInfo("Crewmate", Color.white, "Find the Impostors", "Find the Impostors", RoleId.Crewmate)
+RoleInfo::witch: RoleInfo = new RoleInfo("Witch", Witch.color, "Cast a spell upon your foes", "Cast a spell upon your foes", RoleId.Witch)
+RoleInfo::ninja: RoleInfo = new RoleInfo("Ninja", Ninja.color, "Surprise and assassinate your foes", "Surprise and assassinate your foes", RoleId.Ninja)
+RoleInfo::thief: RoleInfo = new RoleInfo("Thief", Thief.color, "Steal a killers role by killing them", "Steal a killers role", RoleId.Thief, true)
+RoleInfo::bomber: RoleInfo = new RoleInfo("Bomber", Bomber.color, "Bomb all Crewmates", "Bomb all Crewmates", RoleId.Bomber)
+RoleInfo::yoyo: RoleInfo = new RoleInfo("Yo-Yo", Yoyo.color, "Blink to a marked location and Back", "Blink to a location", RoleId.Yoyo)
+RoleInfo::hunter: RoleInfo = new RoleInfo("Hunter", Palette.ImpostorRed, Helpers.cs(Palette.ImpostorRed, "Seek and kill everyone"), "Seek and kill everyone", RoleId.Impostor)
+RoleInfo::hunted: RoleInfo = new RoleInfo("Hunted", Color.white, "Hide", "Hide", RoleId.Crewmate)
+RoleInfo::prop: RoleInfo = new RoleInfo("Prop", Color.white, "Disguise As An Object and Survive", "Disguise As An Object", RoleId.Crewmate)
+RoleInfo::bloody: RoleInfo = new RoleInfo("Bloody", Color.yellow, "Your killer leaves a bloody trail", "Your killer leaves a bloody trail", RoleId.Bloody, false, true)
+RoleInfo::antiTeleport: RoleInfo = new RoleInfo("Anti tp", Color.yellow, "You will not get teleported", "You will not get teleported", RoleId.AntiTeleport, false, true)
+RoleInfo::tiebreaker: RoleInfo = new RoleInfo("Tiebreaker", Color.yellow, "Your vote breaks the tie", "Break the tie", RoleId.Tiebreaker, false, true)
+RoleInfo::bait: RoleInfo = new RoleInfo("Bait", Color.yellow, "Bait your enemies", "Bait your enemies", RoleId.Bait, false, true)
+RoleInfo::sunglasses: RoleInfo = new RoleInfo("Sunglasses", Color.yellow, "You got the sunglasses", "Your vision is reduced", RoleId.Sunglasses, false, true)
+RoleInfo::lover: RoleInfo = new RoleInfo("Lover", Lovers.color, $"You are in love", $"You are in love", RoleId.Lover, false, true)
+RoleInfo::mini: RoleInfo = new RoleInfo("Mini", Color.yellow, "No one will harm you until you grow up", "No one will harm you", RoleId.Mini, false, true)
+RoleInfo::vip: RoleInfo = new RoleInfo("VIP", Color.yellow, "You are the VIP", "Everyone is notified when you die", RoleId.Vip, false, true)
+RoleInfo::invert: RoleInfo = new RoleInfo("Invert", Color.yellow, "Your movement is inverted", "Your movement is inverted", RoleId.Invert, false, true)
+RoleInfo::chameleon: RoleInfo = new RoleInfo("Chameleon", Color.yellow, "You're hard to see when not moving", "You're hard to see when not moving", RoleId.Chameleon, false, true)
+RoleInfo::armored: RoleInfo = new RoleInfo("Armored", Color.yellow, "You are protected from one murder attempt", "You are protected from one murder attempt", RoleId.Armored, false, true)
+RoleInfo::shifter: RoleInfo = new RoleInfo("Shifter", Color.yellow, "Shift your role", "Shift your role", RoleId.Shifter, false, true)
+RoleInfo::allRoleInfos: List_RoleInfo = new List<RoleInfo>() { impostor, godfather, mafioso, janitor, morphling, camouflager, vampire, eraser, trickster, cleaner, warlock, bountyHunter, witch, ninja, bomber, yoyo, goodGuesser, badGuesser, lover, jester, arsonist, jackal, sidekick, vulture, pursuer, lawyer, thief, prosecutor, crewmate, mayor, portalmaker, engineer, sheriff, deputy, lighter, detective, timeMaster, medic, swapper, seer, hacker, tracker, snitch, spy, securityGuard, bait, medium, trapper, bloody, antiTeleport, tiebreaker, sunglasses, mini, vip, invert, chameleon, armored, shifter }
+TheOtherRoles::rnd: Managed = new System.Random((int)DateTime.Now.Ticks)
+Tracker::arrow: Arrow = new(Color.blue)
+Medium::deadBodies: Managed = new List<Tuple<DeadPlayer, Vector3>>()
+Medium::futureDeadBodies: Managed = new List<Tuple<DeadPlayer, Vector3>>()
+Medium::meetingStartTime: Managed = DateTime.UtcNow
+Ninja::arrow: Arrow = new Arrow(Color.black)
+Mini::timeOfGrowthStart: Managed = DateTime.UtcNow
+Mini::timeOfMeetingStart: Managed = DateTime.UtcNow
+EventUtility::enabled: Managed = new DateTime(DateTime.Today.Year, 4, 1)
+HandleGuesser::tasksToUnlock: i32 = Mathf.RoundToInt(CustomOptionHolder.guesserGamemodeCrewGuesserNumberOfTasks.getFloat())
+MapUtilities::CachedShipStatus: ShipStatus = ShipStatus.Instance
+ClientOptionsPatch::AllOptions: Array_ClientOptionsPatch_SelectionBehaviour = { new("Ghosts See Tasks & Other Info", () => TORMapOptions.ghostsSeeInformation = TheOtherRolesPlugin.GhostsSeeInformation.Value = !TheOtherRolesPlugin.GhostsSeeInformation.Value, TheOtherRolesPlugin.GhostsSeeInformation.Value), new("Ghosts Can See Votes", () => TORMapOptions.ghostsSeeVotes = TheOtherRolesPlugin.GhostsSeeVotes.Value = !TheOtherRolesPlugin.GhostsSeeVotes.Value, TheOtherRolesPlugin.GhostsSeeVotes.Value), new("Ghosts Can See Roles", () => TORMapOptions.ghostsSeeRoles = TheOtherRolesPlugin.GhostsSeeRoles.Value = !TheOtherRolesPlugin.GhostsSeeRoles.Value, TheOtherRolesPlugin.GhostsSeeRoles.Value), new("Ghosts Can Additionally See Modifier", () => TORMapOptions.ghostsSeeModifier = TheOtherRolesPlugin.GhostsSeeModifier.Value = !TheOtherRolesPlugin.GhostsSeeModifier.Value, TheOtherRolesPlugin.GhostsSeeModifier.Value), new("Show Role Summary", () => TORMapOptions.showRoleSummary = TheOtherRolesPlugin.ShowRoleSummary.Value = !TheOtherRolesPlugin.ShowRoleSummary.Value, TheOtherRolesPlugin.ShowRoleSummary.Value), new("Show Lighter / Darker", () => TORMapOptions.showLighterDarker = TheOtherRolesPlugin.ShowLighterDarker.Value = !TheOtherRolesPlugin.ShowLighterDarker.Value, TheOtherRolesPlugin.ShowLighterDarker.Value), new("Enable Sound Effects", () => { TORMapOptions.enableSoundEffects = TheOtherRolesPlugin.EnableSoundEffects.Value = !TheOtherRolesPlugin.EnableSoundEffects.Value; if (!TORMapOptions.enableSoundEffects) SoundEffectsManager.stopAll(); return TORMapOptions.enableSoundEffects; }, TheOtherRolesPlugin.EnableSoundEffects.Value), new("Show Vents On Map", () => TORMapOptions.ShowVentsOnMap = TheOtherRolesPlugin.ShowVentsOnMap.Value = !TheOtherRolesPlugin.ShowVentsOnMap.Value, TheOtherRolesPlugin.ShowVentsOnMap.Value), new("Show Chat Notifications", () => TORMapOptions.ShowChatNotifications = TheOtherRolesPlugin.ShowChatNotifications.Value = !TheOtherRolesPlugin.ShowChatNotifications.Value, TheOtherRolesPlugin.ShowChatNotifications.Value), }
+CredentialsPatch::fullCredentialsVersion: Str = $@"<size=130%><color=#ff351f>TheOtherRoles</color></size> v{TheOtherRolesPlugin.Version.ToString() + (TheOtherRolesPlugin.betaDays>0 ? "-BETA": "")}"
+CredentialsPatch::fullCredentials: Str = $@"<size=60%>Modded by <color=#FCCE03FF>Eisbison</color>, <color=#FCCE03FF>EndOfFile</color> <color=#FCCE03FF>Thunderstorm584</color>, <color=#FCCE03FF>Mallöris</color> & <color=#FCCE03FF>Gendelo</color> Design by <color=#FCCE03FF>Bavari</color></size>"
+CredentialsPatch::mainMenuCredentials: Str = $@"Modded by <color=#FCCE03FF>Eisbison</color>, <color=#FCCE03FF>Thunderstorm584</color>, <color=#FCCE03FF>EndOfFile</color>, <color=#FCCE03FF>Mallöris</color> & <color=#FCCE03FF>Gendelo</color> Design by <color=#FCCE03FF>Bavari</color>"
+CredentialsPatch::contributorsCredentials: Str = $@"<size=60%> <color=#FCCE03FF>Special thanks to Smeggy</color></size>"
+MapBehaviourPatch::Vent: Sprite = Helpers.loadSpriteFromResources("TheOtherRoles.Resources.Vent.png", 150f)
+PlayerPhysicsWalkPlayerToPatch::offset: Vector2 = Vector2.zero
+RoleManagerSelectRolesPatch::playerRoleMap: Managed = new List<Tuple<byte, byte>>()
+SurveillanceMinigamePatch::overlaySprite: Sprite = Helpers.loadSpriteFromResources("TheOtherRoles.Resources.NightVisionOverlay.png", 350f)
+CustomButton::Desat: i32 = Shader.PropertyToID("_Desat")
+JackInTheBox::boxAnimationSprites: Array_Sprite = new Sprite[18]
+Portal::portalFgAnimationSprites: Array_Sprite = new Sprite[205]
+CustomColors::pickableColors: u32 = (uint)Palette.ColorNames.Length
+MainMenuPatch::horseButtonState: bool = TORMapOptions.enableHorseMode
+CustomHatManager::Repository: Managed = new("TheOtherRolesAU", "TheOtherHats")
+HideNSeek::startTime: Managed = DateTime.UtcNow
+PropHunt::startTime: Managed = DateTime.UtcNow
+
+NO FIELD IN THE SOURCE (property or generated)
+Builtin|CompileTime: i64
+TheOtherRoles.HudManagerStartPatch|deputyHandcuffedButtons: Dict_u8_List_CustomButton
+TheOtherRoles.HudManagerUpdate|MinY: f32
+TheOtherRoles.Patches.HudManagerUpdatePatch|TagColorDict: Dict_u8_Managed
+TheOtherRoles.Patches.AdminPanelPatch|players: Dict_SystemTypes_List_Color
+TheOtherRoles.CustomGameModes.PropHunt|currentObject: Managed
+
+CLASSES WITH OBJECTS
+TheOtherRoles.Objects.FootprintHolder: object of the game: _pool, _activeFootprints, _toRemove
+TrapBody::neededCount: i32 = Trapper.trapCountToReveal
+TrapBody::arrow: Arrow = new Arrow(Color.blue)
+TheOtherRoles.Modules.ModUpdater: object of the game: _busy, showPopUp, Releases
+TheOtherRoles.Modules.CustomHats.HatsLoader: object of the game: isRunning
+GuesserGMBody::shots: i32 = Mathf.RoundToInt(CustomOptionHolder.guesserGamemodeNumberOfShots.getFloat())
+GuesserGMBody::tasksToUnlock: i32 = Mathf.RoundToInt(CustomOptionHolder.guesserGamemodeCrewGuesserNumberOfTasks.getFloat())

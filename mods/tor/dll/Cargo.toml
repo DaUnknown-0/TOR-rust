@@ -1,0 +1,13 @@
+[package]
+name = "dll-tor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "tor"
+crate-type = ["cdylib"]
+
+[dependencies]
+il2.workspace = true
+tor-main = { path = "../main" }

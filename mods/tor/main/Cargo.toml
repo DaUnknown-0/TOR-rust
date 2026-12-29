@@ -1,0 +1,16 @@
+# The Other Roles 4.8.0 in Rust: switches the list of its members on and starts the parts in the order of the original's Load().
+[package]
+name = "tor-main"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+il2.workspace = true
+tor-data = { path = "../data" }
+tor-rules = { path = "../rules" }
+tor-options = { path = "../options" }
+tor-net = { path = "../net" }
+tor-play = { path = "../play" }
+tor-buttons = { path = "../buttons" }
+tor-modes = { path = "../modes" }
