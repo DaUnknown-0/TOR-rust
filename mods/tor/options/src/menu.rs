@@ -167,7 +167,9 @@ fn fill(menu: GameOptionsMenu, list: &[Net]) {
     let client = AmongUsClient::Instance();
     if client.alive() && !client.AmHost() { for row in menu.Children().iter() { row.SetAsPlayer(); } }
 }
-static C_ROW_CHANGED: il2::meta::ClassRef = il2::meta::ClassRef::new("mscorlib.dll\0", "System\0", "Action`1\0");
+/// Not `Action`1`: an open generic class has no size, the delegate would be written over whatever lies behind it. The class is not looked at when
+/// the game calls the delegate, so the one of UnityAction does.
+static C_ROW_CHANGED: il2::meta::ClassRef = il2::meta::ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine.Events\0", "UnityAction\0");
 
 fn copy_and_paste(menu: GameSettingMenu) {
     let template = GameObject::Find("PlayerOptionsMenu(Clone)").transform().Find("CloseButton").gameObject();
