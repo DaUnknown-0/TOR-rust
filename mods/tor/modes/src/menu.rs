@@ -5,7 +5,8 @@ use tor_rules::prelude::*;
 use tor::TheOtherRolesPlugin as T;
 
 const RED: Color = Color::new(1.0, 0.0, 0.0, 1.0);
-fn version() -> String { format!("v{}", T::VersionString) }
+/// Of this port; the presets and the clipboard carry the one of the original.
+fn version() -> String { format!("v{}", include_str!("../../version.txt").trim_ascii_end()) }
 
 // ---------------------------------------------------------------------------------------------- main menu
 
